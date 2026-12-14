@@ -1,0 +1,102 @@
+/* Page vitrine BidKulture. Jetons repris de src/theme/colors.ts et docs/design/DESIGN_SYSTEM.md. */
+/* Polices de l'appli (Caprasimo, Rubik, Inter, Roboto Mono), hébergées sur le site.
+   Pas de Google Fonts distant : il enverrait l'IP du visiteur à Google.
+   Fichiers attendus dans assets/fonts/ : voir docs/publication/PUBLIER_VITRINE.md. */
+@font-face{font-family:"Caprasimo";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/caprasimo-400.woff2") format("woff2")}
+@font-face{font-family:"Rubik";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/rubik-700.woff2") format("woff2")}
+@font-face{font-family:"Roboto Mono";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/roboto-mono-700.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/inter-700.woff2") format("woff2")}
+
+:root{
+  --brand:#4a2fd6;--orange:#ff8c42;--green:#16a06b;--yellow:#fbbf24;--ink:#1c1a2e;
+  --bg:#fdfdff;--surface:#fff;--text:#1c1a2e;--sub:#5f5c75;--border:#e0ddec;--chip:#f4f2fb;
+  --accent:#4a2fd6;--orange-text:#a34a14;--shadow:rgba(28,26,46,.12);
+  --title:"Caprasimo",Georgia,serif;--button:"Rubik",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151f;--surface:#232231;--text:#f3f1fb;--sub:#a3a0b8;--border:#46445e;--chip:#2d2b42;
+    --accent:#9b82ff;--orange-text:#ff9a5c;--shadow:rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+/* Héros : texte à gauche, aperçu du jeu à droite (empilés sur téléphone) */
+.hero{background:var(--brand);color:#fff;padding:36px 0 44px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.copy{text-align:center}
+.logo{width:96px;height:96px;border-radius:24px;border:2.5px solid var(--ink);background:#fff;
+  box-shadow:6px 6px 0 var(--ink);display:block;margin:0 auto 20px}
+.hero h1{font:400 clamp(44px,13vw,68px)/1 var(--title);margin:0 0 12px}
+.lead{font:700 18px/1.4 var(--body);margin:0 auto 24px;max-width:30ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;
+  font:700 17px var(--button);border-radius:16px;border:2.5px solid var(--ink);text-decoration:none}
+/* Indisponible : pas d'ombre, pas de plein, aucune action (règle « Bientôt » du design system) */
+.btn.soon{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);cursor:default}
+.hint{margin:16px auto 0;font-size:15px;max-width:34ch;color:#fff}
+
+/* Sections */
+section{padding:44px 0}
+h2{font:400 clamp(26px,7vw,34px)/1.15 var(--title);margin:0 0 20px;text-align:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:16px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;
+  font:700 20px var(--button);color:var(--ink)}
+.steps li:nth-child(1) .num{background:var(--yellow)}
+.steps li:nth-child(2) .num{background:var(--orange)}
+.steps li:nth-child(3) .num{background:var(--green)}
+.steps strong{font:700 19px/1.2 var(--button);display:block;margin-bottom:2px}
+.steps p{margin:0;color:var(--sub)}
+
+/* Aperçu du jeu, dessiné en HTML (aucune capture : elles portent encore l'ancien nom) */
+.game{width:100%;max-width:340px;margin:0 auto;background:var(--surface);border:2.5px solid var(--ink);border-radius:22px;padding:18px;color:var(--text);
+  box-shadow:6px 6px 0 var(--ink)}
+.game .q{font:700 17px/1.35 var(--body);margin:0 0 14px}
+.game .who{display:flex;align-items:center;gap:10px;font:700 16px var(--button);margin-bottom:10px}
+.game .av{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;border:2px solid var(--ink)}
+.game .bid{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 14px}
+.game .bid b{font:700 52px/1 "Roboto Mono",ui-monospace,monospace}
+.game .bid span{display:grid;place-items:center;width:46px;height:46px;border:2.5px solid var(--ink);border-radius:14px;background:var(--bg);font:700 24px var(--button);box-shadow:3px 3px 0 var(--ink)}
+.game .acts{display:flex;gap:10px}
+.game .acts span{flex:1;min-height:52px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:16px;font:700 17px var(--button)}
+.game .acts .go{background:var(--brand);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.game .acts .pass{background:var(--bg)}
+
+.facts-row{padding:0 0 36px}
+.facts{margin:0;text-align:center;color:var(--sub);font-size:16px}
+
+/* Cadre réglementaire : volontairement discret */
+.legal{border-top:1.5px solid var(--border);padding:24px 0 36px;font-size:14px;color:var(--sub)}
+.legal p{margin:0 0 8px}
+.legal ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.legal a{color:var(--sub);text-underline-offset:3px;display:inline-block;padding:10px 0}
+
+/* Page de texte (politique) */
+.doc{padding:32px 0 8px}
+.doc h1{font:400 clamp(30px,8vw,40px)/1.1 var(--title);margin:0 0 12px}
+.doc h2{font:700 20px/1.3 var(--button);text-align:left;margin:28px 0 8px}
+.doc ul{padding-left:20px}.doc li{margin:6px 0}
+.doc mark{background:var(--yellow);color:var(--ink);padding:1px 5px;border-radius:5px}
+.back{display:inline-block;padding:14px 0;font-weight:700}
+
+@media (min-width:640px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{flex-direction:column}
+}
+@media (min-width:900px){
+  .wrap{max-width:960px}
+  .hero{padding:56px 0 64px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr;gap:56px}
+  .copy{text-align:left}
+  .logo{margin-left:0}
+  .lead{margin-left:0}
+  .hint{margin-left:0}
+  .game{margin:0 0 0 auto}
+}

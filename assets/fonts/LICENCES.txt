@@ -1,0 +1,4 @@
+Caprasimo, Rubik et Inter : SIL Open Font License 1.1 (https://openfontlicense.org).
+Caprasimo : The Caprasimo Project Authors. Rubik : The Rubik Project Authors. Inter : The Inter Project Authors.
+Roboto Mono : Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), The Roboto Mono Project Authors.
+Sous-ensemble latin, converti en WOFF2 par google-webfonts-helper.
